@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="movie-detail">
+    <div class="movie-poster-large">
+        <div class="movie-poster-overlay"></div>
+        <div class="movie-detail-text">
+            <h1>{{ movie.title }}</h1>
+            <p class="movie-meta">
+                <span>{{ movie.year }}</span>
+                <span>•</span>
+                <span>{{ movie.duration }}</span>
+                <span>•</span>
+                <span>{{ movie.genre }}</span>
+                <span>•</span>
+                <span>⭐ {{ movie.rating }}</span>
+            </p>
+            <p class="movie-description">
+                {{ movie.description }}
+            </p>
+            <div class="movie-actions">
+                <button class="btn btn-large">Play</button>
+                <button class="btn btn-outline">Add to My List</button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

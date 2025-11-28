@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>Unlimited movies, TV shows and more.</h1>
+        <h2>Watch anywhere. Cancel anytime.</h2>
+        <a href="{{ url_for('login') }}" class="btn btn-large">Get Started</a>
+    </div>
+</section>
+
+<section class="rows">
+    {% for row_name, movies_in_row in rows.items() %}
+        <div class="row">
+            <h2 class="row-title">{{ row_name }}</h2>
+            <div class="row-cards">
+                {% for movie in movies_in_row %}
+                    <a class="card" href="{{ url_for('movie_detail', movie_id=movie.id) }}">
+                        <div class="card-poster">
+                            <span class="card-title">{{ movie.title }}</span>
+                        </div>
+                        <div class="card-meta">
+                            <span>{{ movie.year }}</span>
+                            <span>•</span>
+                            <span>{{ movie.duration }}</span>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}
